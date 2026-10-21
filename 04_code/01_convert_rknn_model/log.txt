@@ -1,0 +1,42 @@
+D Save log info to: log.txt
+I rknn-toolkit2 version: 2.3.2
+D base_optimize ...
+D base_optimize done.
+D 
+D fold_constant ...
+D fold_constant done.
+D 
+D correct_ops ...
+D correct_ops done.
+D 
+D fuse_ops ...
+D fuse_ops results:
+D     fuse_bn_into_conv: remove node = ['input.11_BatchNormalization', 'input.19_BatchNormalization', 'out.3_BatchNormalization', 'input.29_BatchNormalization', 'out.5_BatchNormalization', 'input.37_BatchNormalization', 'out.7_BatchNormalization', 'identity.2_BatchNormalization', 'input.47_BatchNormalization', 'out.9_BatchNormalization', 'input.55_BatchNormalization', 'out.11_BatchNormalization', 'identity.4_BatchNormalization', 'input.65_BatchNormalization', 'out.13_BatchNormalization', 'input.8_BatchNormalization', 'out.2_BatchNormalization', 'identity.1_BatchNormalization', 'input.7_BatchNormalization', 'out.1_BatchNormalization']
+D     fuse_add_into_gemm: remove node = ['572_Add']
+D     convert_global_avgpool_to_conv: remove node = ['x.1_GlobalAveragePool'], add node = ['x.1_GlobalAveragePool_2conv0']
+D     convert_flatten_to_reshape: remove node = ['input.15_Flatten'], add node = ['input.15_Flatten_2rs']
+D     convert_gemm_by_exmatmul: remove node = ['572_Gemm'], add node = ['input.15_tp', 'input.15_tp_rs', '572_Gemm#1', '572_mm_tp', '572_mm_tp_rs']
+D     unsqueeze_to_4d_transpose: remove node = [], add node = ['input.15_rs', 'input.15_tp-rs']
+D     bypass_two_reshape: remove node = ['input.15_rs', 'input.15_Flatten_2rs']
+D     fuse_transpose_reshape: remove node = ['input.15_tp', '572_mm_tp']
+D     bypass_two_reshape: remove node = ['input.15_tp_rs', 'input.15_tp-rs']
+D     convert_exmatmul_to_conv: remove node = ['572_Gemm#1'], add node = ['572_Gemm#2']
+D     fold_constant ...
+D     fold_constant done.
+D fuse_ops done.
+D 
+D sparse_weight ...
+D sparse_weight done.
+D 
+D 
+D quant_optimizer ...
+D quant_optimizer results:
+D     adjust_relu: ['566_Relu', '544_Relu', '517_Relu', '472_Relu', '441_Relu', '419_Relu', '392_Relu', '347_Relu', '316_Relu', '294_Relu', '267_Relu', '222_Relu', '191_Relu', '169_Relu', '142_Relu', '120_Relu', '82_Relu']
+D quant_optimizer done.
+D 
+[1;33mW[0m [1;33mbuild: The default input dtype of 'x.3' is changed from 'float32' to 'int8' in rknn model for performance!
+                       Please take care of this change when deploy rknn model with Runtime API![0m
+[1;33mW[0m [1;33mbuild: The default output dtype of '572' is changed from 'float32' to 'int8' in rknn model for performance!
+                      Please take care of this change when deploy rknn model with Runtime API![0m
+I rknn building ...
+I rknn building done.

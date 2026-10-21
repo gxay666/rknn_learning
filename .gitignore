@@ -1,0 +1,35 @@
+# ===== 官方 SDK / 工具安装包（体积大，不纳入版本管理）=====
+/01_miniconda/
+/02_rknn-toolkit2/
+/03_gcc/
+
+# ===== 模型权重与转换产物 =====
+*.pt
+*.onnx
+*.rknn
+*.model
+*.caffemodel
+*.pb
+*.npy
+*.bin
+*.so
+*.a
+*.o
+
+# ===== 精度分析快照 / 模型转换输出 =====
+**/snapshot*/
+**/output_path*/
+
+# ===== 构建产物 =====
+**/build/
+
+# ===== 大文件 / 下载临时文件 =====
+*.mp4
+*.downloading
+
+# ===== Python =====
+__pycache__/
+*.pyc
+
+# ===== 系统文件 =====
+.DS_Store
